@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+mpi/bin/
+mpi_evidence/
+*.zip
+
