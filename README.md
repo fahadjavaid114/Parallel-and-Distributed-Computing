@@ -1,8 +1,8 @@
 # Parallel Performance Analyzer
 
-Benchmark serial and parallel workloads and see how execution time, speedup, efficiency, and overhead change with input size and worker count. This implementation uses **Option 1 — sum of n numbers** and computes the sum of the integers from 1 through n. The C programs under `mpi/` demonstrate point-to-point communication and MPI collectives.
+**Live demo:** [https://fahadjavaid114.github.io/Parallel-and-Distributed-Computing/](https://fahadjavaid114.github.io/Parallel-and-Distributed-Computing/)
 
-**Live demo:** [Explore the original historical performance measurements](https://fahadjavaid114.github.io/Parallel-and-Distributed-Computing/)
+Benchmark serial and parallel workloads and see how execution time, speedup, efficiency, and overhead change with input size and worker count. This implementation uses **Option 1 — sum of n numbers** and computes the sum of the integers from 1 through n. The C programs under `mpi/` demonstrate point-to-point communication and MPI collectives.
 
 ## Interactive historical-results dashboard
 
@@ -25,7 +25,14 @@ a byte-identical copy of each original CSV. GitHub Pages can serve the static
 output from the `gh-pages` branch; the original Python and MPI source stays on
 `main`.
 
-## PDC Assignment 5 setup
+## Local run setup
+
+Clone the repository (or download its ZIP and open the extracted folder):
+
+```sh
+git clone https://github.com/fahadjavaid114/Parallel-and-Distributed-Computing.git
+cd Parallel-and-Distributed-Computing
+```
 
 ```bash
 python -m pip install -r requirements.txt
@@ -74,4 +81,3 @@ The speedup curve falls below the ideal linear line at higher worker counts. At 
 ![Efficiency](figures/efficiency.png)
 ![Total overhead](figures/overhead.png)
 ![Dashboard](figures/dashboard.png)
-
