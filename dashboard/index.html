@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore measured historical parallel performance across three workloads and four worker counts.">
+  <title>Parallel Performance Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow"><span class="status-dot"></span> Historical benchmark · Python multiprocessing</p>
+      <div class="title-row">
+        <div>
+          <h1>Parallel Performance Explorer</h1>
+          <p class="intro">Explore how execution time, speedup, efficiency and overhead changed when a recorded sum-of-integers benchmark ran with different numbers of processes.</p>
+        </div>
+        <a class="repo" href="https://github.com/fahadjavaid114/Parallel-and-Distributed-Computing">View source ↗</a>
+      </div>
+      <div class="meta"><span>75 timing measurements</span><span>3 input sizes</span><span>5 trials per configuration</span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <p class="notice"><strong>Recorded measurements, not a live benchmark.</strong> This explorer uses the repository's original results. Nothing is executed or measured on your device.</p>
+    <section aria-labelledby="selection-title">
+      <div class="section-head"><h2 id="selection-title">Inspect a configuration</h2><span>Choose an input and worker count</span></div>
+      <div class="controls panel">
+        <label for="size">Number of integers <select id="size"><option value="1000000">1,000,000</option><option value="10000000">10,000,000</option><option value="100000000" selected>100,000,000</option></select></label>
+        <label for="workers">Worker processes <select id="workers"><option value="1">1 worker</option><option value="2">2 workers</option><option value="4">4 workers</option><option value="8" selected>8 workers</option></select></label>
+      </div>
+      <div id="selection-summary" class="sr-only" aria-live="polite"></div>
+      <div class="cards">
+        <article class="metric panel"><span>Median parallel time</span><strong id="time">—</strong><small id="baseline">—</small></article>
+        <article class="metric panel"><span>Speedup</span><strong id="speedup">—</strong><small>Serial time ÷ parallel time</small></article>
+        <article class="metric panel"><span>Efficiency</span><strong id="efficiency">—</strong><small id="efficiency-detail">—</small></article>
+        <article class="metric panel"><span>Total worker cost</span><strong id="cost">—</strong><small id="overhead">—</small></article>
+      </div>
+      <p class="insight panel" id="insight"></p>
+    </section>
+    <section aria-labelledby="chart-title">
+      <div class="section-head"><h2 id="chart-title">Compare worker counts</h2><span>Recorded medians</span></div>
+      <div class="panel chart-panel">
+        <div class="chart-controls">
+          <label for="measure">Metric <select id="measure"><option value="speedup">Speedup</option><option value="parallel_time_sec">Execution time</option><option value="efficiency">Efficiency</option><option value="cost_worker_sec">Worker cost</option><option value="overhead_worker_sec">Total overhead</option><option value="serial_fraction">Amdahl serial fraction estimate</option></select></label>
+          <label class="check"><input type="checkbox" id="compare" checked> Compare all input sizes</label>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="chart" id="chart"></div>
+        <p class="caption" id="chart-caption"></p>
+      </div>
+      <div class="panel table-panel">
+        <h3 id="table-heading">Measurement summary</h3>
+        <div class="table-scroll"><table aria-labelledby="table-heading"><thead><tr><th>Workers</th><th>Serial time (s)</th><th>Parallel time (s)</th><th>Speedup</th><th>Efficiency</th><th>Cost (worker·s)</th><th>Overhead (worker·s)</th><th>Serial f</th></tr></thead><tbody id="summary-body"></tbody></table></div>
+        <p class="caption">Rows reflect the chosen input size. The highlighted row is the selected worker count.</p>
+      </div>
+    </section>
+    <section aria-labelledby="raw-title">
+      <div class="section-head"><h2 id="raw-title">Original trials</h2><span>Five paired run numbers</span></div>
+      <div class="panel table-panel">
+        <p id="raw-label"></p>
+        <div class="table-scroll"><table aria-label="Recorded individual timing runs"><thead><tr><th>Trial</th><th>Serial baseline (s)</th><th>Parallel time (s)</th></tr></thead><tbody id="raw-body"></tbody><tfoot id="raw-foot"></tfoot></table></div>
+        <p class="caption">The median of each set of five timings is used to calculate the summary above.</p>
+        <div class="downloads">
+          <a href="metrics.csv" download>Download metrics CSV ↓</a>
+          <a href="raw_timings.csv" download>Download raw timings CSV ↓</a>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="method-title" class="method panel">
+      <h2 id="method-title">Method &amp; interpretation</h2>
+      <p>The original recorded workload sums 1 through n. The serial kernel and worker chunks both used Python's built-in <code>sum(range(...))</code>. Worker pools were warmed; timing excludes pool startup and shutdown but includes task dispatch and result collection. The original experiment used a Windows machine with 4 physical cores and 8 logical processors.</p>
+      <dl>
+        <div><dt>Speedup</dt><dd>Serial median ÷ parallel median.</dd></div>
+        <div><dt>Efficiency</dt><dd>Speedup ÷ number of workers (target shown: 60%).</dd></div>
+        <div><dt>Cost &amp; overhead</dt><dd>Cost = workers × parallel median; overhead = cost − serial median, in worker-seconds.</dd></div>
+        <div><dt>Amdahl serial estimate</dt><dd>(1/speedup − 1/workers) ÷ (1 − 1/workers); not defined for one worker.</dd></div>
+      </dl>
+      <p class="caption">Timing variability can result in efficiencies above 100%, slight negative overhead, or negative fitted serial fractions. These are kept as recorded or derived, not rounded away or reinterpreted as physical performance guarantees. The companion MPI C examples remain available in the source repository; these charts do not benchmark MPI.</p>
+    </section>
+    <noscript><p>Enable JavaScript to explore the dashboard, or download <a href="metrics.csv">metrics.csv</a> and <a href="raw_timings.csv">raw_timings.csv</a>.</p></noscript>
+  </main>
+  <footer class="shell">Parallel &amp; Distributed Computing · Fahad Javaid · <a href="https://github.com/fahadjavaid114/Parallel-and-Distributed-Computing">Original project</a></footer>
+</body>
+</html>

@@ -4,3 +4,5 @@ mpi/bin/
 mpi_evidence/
 *.zip
 
+
+dashboard-dist/
