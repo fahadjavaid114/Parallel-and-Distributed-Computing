@@ -2,6 +2,27 @@
 
 Benchmark serial and parallel workloads and see how execution time, speedup, efficiency, and overhead change with input size and worker count. This implementation uses **Option 1 — sum of n numbers** and computes the sum of the integers from 1 through n. The C programs under `mpi/` demonstrate point-to-point communication and MPI collectives.
 
+## Interactive historical-results dashboard
+
+The standalone browser explorer visualizes the original `results/metrics.csv` and
+`results/raw_timings.csv`: 3 input sizes, 4 worker counts and 75 recorded timings.
+Select a configuration, compare charts and inspect all five trials. The dashboard
+does **not** run a live benchmark or measure the visitor's hardware. It does not
+claim MPI measurements; the original C/MPI programs remain intact.
+
+Generate a dependency-free static site and serve it locally:
+
+```bash
+python scripts/build_dashboard.py
+python -m http.server --directory dashboard-dist 8877
+```
+
+Open http://localhost:8877. The build cross-checks the stored metrics against
+medians and calculations from the original `src/metrics.py` before packaging
+a byte-identical copy of each original CSV. GitHub Pages can serve the static
+output from the `gh-pages` branch; the original Python and MPI source stays on
+`main`.
+
 ## PDC Assignment 5 setup
 
 ```bash
