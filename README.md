@@ -2,6 +2,8 @@
 
 Benchmark serial and parallel workloads and see how execution time, speedup, efficiency, and overhead change with input size and worker count. This implementation uses **Option 1 — sum of n numbers** and computes the sum of the integers from 1 through n. The C programs under `mpi/` demonstrate point-to-point communication and MPI collectives.
 
+**Live demo:** [Explore the original historical performance measurements](https://fahadjavaid114.github.io/Parallel-and-Distributed-Computing/)
+
 ## Interactive historical-results dashboard
 
 The standalone browser explorer visualizes the original `results/metrics.csv` and
